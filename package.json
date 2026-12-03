@@ -1,6 +1,6 @@
 {
   "name": "creator-jc-studio",
-  "version": "0.2.0",
+  "version": "0.2.4",
   "private": true,
   "type": "module",
   "main": "src/main.cjs",
@@ -11,11 +11,20 @@
     "test": "node --test tests/*.test.js",
     "test:recording": "npm run build && node tests/recording.mjs && node tests/recording-errors.mjs",
     "test:devices": "npm run build && node tests/devices.mjs",
-    "test:workbench": "node tests/workbench.mjs && node tests/teleprompter.mjs"
+    "test:workbench": "node tests/workbench.mjs && node tests/teleprompter.mjs",
+    "package:mac": "npm run build && electron-builder --mac dmg --arm64",
+    "package:app": "npm run build && electron-builder --mac dir --arm64"
   },
   "devDependencies": {
+    "@ffmpeg-installer/darwin-arm64": "4.1.5",
+    "@ffprobe-installer/darwin-arm64": "5.0.1",
+    "@playwright/test": "1.65.2",
     "electron": "45.6.0",
-    "vite": "8.4.1",
-    "@playwright/test": "1.65.2"
+    "electron-builder": "26.0.12",
+    "vite": "8.4.1"
+  },
+  "description": "本地知识视频录制与制作工作室",
+  "author": {
+    "name": "ClaireChii"
   }
 }

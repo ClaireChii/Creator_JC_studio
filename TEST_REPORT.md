@@ -79,3 +79,11 @@ tests/recording-controls.mjs覆盖1280/768/390三种宽度的五个操作按钮�
 ## 合成导出
 
 tests/compose.mjs检查横竖屏分辨率、音轨与时长；通过输出视频1秒/3秒实际像素验证红绿课件翻页。tests/compose-workflow.mjs检查浏览器从导入两页、录制与翻页、原始MP4保存到点击合成输出的闭环。此为合成样本与虚拟设备验证，不代表真实摄像头长录制及人工口型同步验收。
+
+## macOS打包验收
+
+tests/packaged-app.mjs使用真正App可执行文件及隔离测试配置；默认与JC_TEST_APP指向只读DMG挂载路径均通过。验证app.isPackaged=true、Renderer无require、虚拟采集、H264/AAC输出、清理WebM、设备关闭及竖屏合成。移除Homebrew PATH后仍成功；otool检查包内两个工具仅依赖系统库。DMG CRC及App本地签名检查通过。安装包不含用户素材。
+
+## 美颜回传
+
+tests/enhanced-video.mjs验证同长输入接受、短片拒绝、原文件不变、合成黄画面对应美颜源且声音频率仍440Hz对应原始源。tests/beauty-workflow.mjs验证本机浏览器分块导入、默认原始源、回看、人工确认后切换、合成及切回。打包App集成检查导入与美颜源合成通过，9项单元测试通过。未进行真实剪映美颜前后的人工口型同步验收，参数匹配不能证明内容同步。

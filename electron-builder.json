@@ -1,0 +1,82 @@
+{
+  "appId": "com.clairechii.creatorjcstudio",
+  "productName": "Creator JC Studio",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "src/main.cjs",
+    "src/preload.cjs",
+    "src/recording-name.js",
+    "src/finalize-video.js",
+    "src/compose-video.js",
+    "package.json",
+    "src/enhanced-video.js"
+  ],
+  "extraResources": [
+    {
+      "from": "node_modules/@ffmpeg-installer/darwin-arm64/ffmpeg",
+      "to": "media-bin/ffmpeg"
+    },
+    {
+      "from": "node_modules/@ffprobe-installer/darwin-arm64/ffprobe",
+      "to": "media-bin/ffprobe"
+    },
+    {
+      "from": "THIRD_PARTY_NOTICES.md",
+      "to": "THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "from": "node_modules/@ffmpeg-installer/darwin-arm64",
+      "to": "media-licenses/ffmpeg",
+      "filter": [
+        "README.md",
+        "package.json"
+      ]
+    },
+    {
+      "from": "node_modules/@ffprobe-installer/darwin-arm64",
+      "to": "media-licenses/ffprobe",
+      "filter": [
+        "README.md",
+        "package.json"
+      ]
+    }
+  ],
+  "mac": {
+    "target": [
+      {
+        "target": "dmg",
+        "arch": [
+          "arm64"
+        ]
+      }
+    ],
+    "category": "public.app-category.video",
+    "identity": "-",
+    "hardenedRuntime": false,
+    "extendInfo": {
+      "NSCameraUsageDescription": "用于录制课程的真人出镜画面。画面仅保存在本机。",
+      "NSMicrophoneUsageDescription": "用于录制课程讲解声音。声音仅保存在本机。"
+    },
+    "icon": "build/icon.icns"
+  },
+  "dmg": {
+    "contents": [
+      {
+        "x": 130,
+        "y": 200
+      },
+      {
+        "x": 410,
+        "y": 200,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ]
+  },
+  "artifactName": "Creator-JC-Studio-${version}-macOS-${arch}.${ext}",
+  "electronDist": "node_modules/electron/dist",
+  "afterPack": "scripts/sign-mac.cjs"
+}
