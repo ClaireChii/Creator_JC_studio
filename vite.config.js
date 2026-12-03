@@ -1,0 +1,1 @@
+import{localRecordingPlugin}from'./scripts/local-recording.js';export default {base:'./',plugins:[localRecordingPlugin()],server:{watch:{ignored:['**/recordings/**','**/test-results/**','**/docs/previews/**']}}};
