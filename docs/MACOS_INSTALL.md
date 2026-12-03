@@ -1,6 +1,6 @@
 # macOS 安装与启动
 
-安装包：Creator-JC-Studio-0.2.4-macOS-arm64.dmg，约137MB。
+安装包：Creator-JC-Studio-0.2.9-macOS-arm64.dmg，约141MB。
 
 支持 Apple Silicon（M系列），macOS 13 或更新版本。当前没有 Intel 构建。
 
